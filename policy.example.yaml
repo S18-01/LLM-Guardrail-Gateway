@@ -1,0 +1,26 @@
+# Copy to policy.yaml and point GUARDRAIL_POLICY at it. Anything left out uses the defaults.
+mode: enforce            # enforce = block/redact | monitor = log only (good for a first rollout)
+
+input:
+  prompt_injection:
+    action: block
+    threshold: 0.8       # user messages
+    tool_threshold: 0.6  # retrieved documents and tool output (they should never address the AI)
+  pii:
+    action: redact       # secrets and card numbers never reach the model
+  max_chars: 24000
+
+output:
+  system_prompt_leak:
+    action: block
+    canary: true         # hidden marker in the system prompt; if it shows up in a reply, block it
+  unsafe_markup:
+    action: sanitize     # strip <script>, on*= handlers, javascript: links, exfiltration images
+
+tools:
+  allow: [search_docs, fetch_url]   # only these tools may be called
+  block_internal_urls: true         # no 169.254.169.254, localhost or private ranges
+  no_shell_metachar_tools: [run_report]
+
+rate_limit:
+  requests_per_minute: 60
