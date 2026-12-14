@@ -1,4 +1,4 @@
-# LLM Guardrail Gateway
+# PromptDefense-Gateway
 
 **A security layer for AI apps. Point your app at the gateway instead of the model, and every request and response is checked for prompt injection, data leaks, system-prompt leaks, unsafe output and risky tool calls.**
 
