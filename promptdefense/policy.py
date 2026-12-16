@@ -47,7 +47,7 @@ def _merge(base: dict, over: dict) -> dict:
 
 
 def load_policy(path: str | None = None) -> dict:
-    path = path or os.getenv("GUARDRAIL_POLICY")
+    path = path or os.getenv("PROMPTDEFENSE_POLICY")
     if path and Path(path).is_file():
         return _merge(DEFAULT_POLICY, yaml.safe_load(Path(path).read_text()) or {})
     return copy.deepcopy(DEFAULT_POLICY)

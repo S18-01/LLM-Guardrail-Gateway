@@ -1,4 +1,4 @@
-# Copy to policy.yaml and point GUARDRAIL_POLICY at it. Anything left out uses the defaults.
+# Copy to policy.yaml and point PROMPTDEFENSE_POLICY at it. Anything left out uses the defaults.
 mode: enforce            # enforce = block/redact | monitor = log only (good for a first rollout)
 
 input:

@@ -14,8 +14,8 @@ import time
 from collections import defaultdict
 from pathlib import Path
 
-from guardrail import detectors as d
-from guardrail.policy import DEFAULT_POLICY
+from promptdefense import detectors as d
+from promptdefense.policy import DEFAULT_POLICY
 
 HERE = Path(__file__).parent
 PI = DEFAULT_POLICY["input"]["prompt_injection"]

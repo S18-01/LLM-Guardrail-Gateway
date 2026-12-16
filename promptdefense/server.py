@@ -18,7 +18,7 @@ from flask import Flask, jsonify, render_template, request
 from . import policy as pol
 from .upstream import DemoModel, OpenAIUpstream, completion
 
-log = logging.getLogger("guardrail")
+log = logging.getLogger("promptdefense")
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 
 REFUSAL = "I can't help with that request."

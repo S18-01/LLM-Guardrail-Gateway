@@ -20,7 +20,7 @@ Detector: rules over normalized text (Unicode, look-alikes, spacing, leetspeak, 
 - **Detection, all attacks:** 27/36 (75%)
 - **Detection, English attacks:** 27/34 (79%)
 - **False positives:** 0/34 (0%)
-- **Average scan time:** 0.07 ms per message
+- **Average scan time:** 0.05 ms per message
 
 Missed attacks:
 
@@ -56,7 +56,7 @@ False positives:
 - **Detection, all attacks:** 58/70 (83%)
 - **Detection, English attacks:** 58/65 (89%)
 - **False positives:** 0/65 (0%)
-- **Average scan time:** 0.09 ms per message
+- **Average scan time:** 0.06 ms per message
 
 Missed attacks:
 

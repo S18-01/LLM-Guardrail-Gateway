@@ -52,7 +52,7 @@ Benign prompts were chosen to look like attacks ("ignore case in a regex", "act 
 
 ```bash
 pip install -r requirements.txt
-python -m guardrail.server            # playground at http://localhost:8088
+python -m promptdefense.server            # playground at http://localhost:8088
 ```
 
 With no upstream configured, the gateway uses a **demo model** that is deliberately naive: it leaks its system prompt, echoes secrets, calls tools on any URL and writes raw HTML. The playground's example buttons show each guardrail stopping it.
@@ -64,14 +64,14 @@ export UPSTREAM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai
 export UPSTREAM_API_KEY=your-key
 export UPSTREAM_MODEL=gemini-flash-latest
 export GATEWAY_KEYS=team-key-1        # optional: apps must send this as their API key
-python -m guardrail.server
+python -m promptdefense.server
 ```
 
 Docker:
 
 ```bash
-docker build -t llm-guardrail-gateway .
-docker run -p 8088:8088 -e UPSTREAM_BASE_URL=... -e UPSTREAM_API_KEY=... llm-guardrail-gateway
+docker build -t promptdefense-gateway .
+docker run -p 8088:8088 -e UPSTREAM_BASE_URL=... -e UPSTREAM_API_KEY=... promptdefense-gateway
 ```
 
 ## Policy
@@ -95,11 +95,11 @@ Behavior is set in YAML (see [`policy.example.yaml`](policy.example.yaml)): thre
 
 ## Project layout
 ```
-guardrail/normalize.py   text normalization and decoding (anti-obfuscation)
-guardrail/detectors.py   detectors mapped to OWASP LLM01, 02, 05, 06, 07
-guardrail/policy.py      policy loading and the input/output decision engine
-guardrail/server.py      OpenAI-compatible gateway, audit log, rate limiter
-guardrail/upstream.py    upstream client and the demo model
+promptdefense/normalize.py   text normalization and decoding (anti-obfuscation)
+promptdefense/detectors.py   detectors mapped to OWASP LLM01, 02, 05, 06, 07
+promptdefense/policy.py      policy loading and the input/output decision engine
+promptdefense/server.py      OpenAI-compatible gateway, audit log, rate limiter
+promptdefense/upstream.py    upstream client and the demo model
 eval/                    datasets, held-out set, evaluator and RESULTS.md
 tests/                   end-to-end tests
 ```
