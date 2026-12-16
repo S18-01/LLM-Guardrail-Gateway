@@ -2,6 +2,10 @@
 
 **A security layer for AI apps. Point your app at the gateway instead of the model, and every request and response is checked for prompt injection, data leaks, system-prompt leaks, unsafe output and risky tool calls.**
 
+### ▶ [Live interactive demo](https://promptdefense-gateway.vercel.app)
+
+Runs in your browser, no install needed.
+
 It speaks the OpenAI Chat Completions API, so adopting it is a one-line change:
 
 ```python
@@ -10,7 +14,7 @@ client = OpenAI(base_url="http://localhost:8088/v1", api_key="...")   # was: the
 
 ```mermaid
 flowchart LR
-  App[Your AI app] -->|request| G{Guardrail Gateway}
+  App[Your AI app] -->|request| G{PromptDefense-Gateway}
   G -->|input checks: injection, secrets, size| G
   G -->|clean request| M[Any OpenAI-compatible model]
   M -->|response| G

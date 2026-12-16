@@ -1,1 +1,1 @@
-"""LLM Guardrail Gateway."""
+"""PromptDefense-Gateway."""

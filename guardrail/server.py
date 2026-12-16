@@ -1,4 +1,4 @@
-"""LLM Guardrail Gateway: an OpenAI-compatible proxy that screens every request and response.
+"""PromptDefense-Gateway: an OpenAI-compatible proxy that screens every request and response.
 
 Apps change one setting, base_url = http://<gateway>/v1, and keep their code.
 """
